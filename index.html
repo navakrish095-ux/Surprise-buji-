@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Buji ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #240717, #5c1638, #9e2a52);
+      color: #fff;
+      min-height: 100vh;
+      padding: 28px 16px 60px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin-bottom: 10px; }
+    h2 { font-size: 1.5rem; margin-bottom: 16px; color: #ffd6e4; }
+    .wish { font-size: 1.1rem; color: #ffe8f0; line-height: 1.6; max-width: 650px; margin: 0 auto 18px; }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 520px;
+      margin: 18px auto 0;
+    }
+    .time-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 14px 8px;
+    }
+    .time-num { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; color: #ff9ab5; }
+    .time-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #ffe3ec; margin-top: 4px; }
+
+    /* Music Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ff4d79;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { background: #ff3366; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.15); }
+    .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+    input[type="file"] { display: none; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: left;
+      padding-left: 24px;
+      border-left: 2px solid rgba(255, 179, 204, 0.5);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 22px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 14px 16px;
+      border-radius: 14px;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item::before {
+      content: "❤";
+      position: absolute;
+      left: -34px;
+      top: 14px;
+      width: 20px;
+      height: 20px;
+      background: #ff4d79;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+    }
+    .timeline-date { font-size: 0.85rem; color: #ff9ab5; font-weight: 600; margin-bottom: 4px; }
+    .timeline-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+    .timeline-text { font-size: 0.95rem; color: #f8dce6; line-height: 1.5; }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+    .note { font-size: 0.85rem; color: #f3c4d5; margin-top: 10px; }
+
+    /* Floating Hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      opacity: 0.7;
+      pointer-events: none;
+      animation: floatUp 6s linear forwards;
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero + Music + Countdown -->
+    <section class="card">
+      <h1>Happy Birthday Buji ❤️❤️❤️</h1>
+      <p class="wish">
+        December 25 special day for my favorite person. En life-la nee vandha naal dhaan best gift. Love you always!
+      </p>
+
+      <div class="controls">
+        <button class="btn" id="musicToggle">▶ Play Music</button>
+        <label class="btn btn-outline" for="musicFile">🎵 Choose Song (MP3)</label>
+        <input id="musicFile" type="file" accept="audio/*" />
+      </div>
+      <p class="note" id="musicStatus">Upload your favorite MP3 song or replace <code>song.mp3</code> in code.</p>
+      <!-- Optional permanent song: place song.mp3 next to index.html -->
+      <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg" />
+      </audio>
+
+      <h2 style="margin-top: 26px;">Countdown to December 25</h2>
+      <div class="countdown" id="countdown">
+        <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">Days</div></div>
+        <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">Hours</div></div>
+        <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-label">Mins</div></div>
+        <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-label">Secs</div></div>
+      </div>
+    </section>
+
+    <!-- Romantic Timeline -->
+    <section class="card">
+      <h2>Our Love Timeline ❤️</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">The Beginning</div>
+          <div class="timeline-title">First Time We Met</div>
+          <div class="timeline-text">Indha naal dhaan en life azhaga maara aarambichadhu. (Inga unga story edit pannikalam)</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Special Memory</div>
+          <div class="timeline-title">Our Favorite Trip / Date</div>
+          <div class="timeline-text">Un sirippum, namma pesina neramum eppovume en manasula irukkum.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Forever Starts</div>
+          <div class="timeline-title">The Day We Got Married</div>
+          <div class="timeline-text">Un kooda vaazha aarambichadhu en life-la kidaicha periya blessing.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">December 25</div>
+          <div class="timeline-title">Happy Birthday Buji!</div>
+          <div class="timeline-text">Indha naal pola un ella naalum santhosham-a irukkanum.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="card">
+      <h2>Our Memories Gallery 📸</h2>
+      <label class="btn" for="photoInput">Add Memories (Select Photos)</label>
+      <input id="photoInput" type="file" accept="image/*" multiple />
+      <div class="gallery" id="gallery"></div>
+    </section>
+  </div>
+<div class="gallery" id="gallery">
+  <img src="photo1.jpg" alt="Memory 1" />
+  <img src="photo2.jpg" alt="Memory 2" />
+  <img src="photo3.jpg" alt="Memory 3" />
+  <img src="photo4.jpg" alt="Memory 4" />
+</div>
+
+  <script>
+    // 1. December 25 Countdown
+    function updateCountdown() {
+      const now = new Date();
+      let targetYear = now.getFullYear();
+      let target = new Date(targetYear, 11, 25, 0, 0, 0); // Dec 25
+
+      if (now.getMonth() === 11 && now.getDate() === 25) {
+        document.getElementById("countdown").innerHTML =
+          '<div class="time-box" style="grid-column: span 4;"><div class="time-num">🎉 It’s Your Birthday Today, Buji! ❤️</div></div>';
+        return;
+      }
+      if (now > target) {
+        target = new Date(targetYear + 1, 11, 25, 0, 0, 0);
+      }
+
+      const diff = target - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(mins).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(secs).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. Background Music Toggle
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicFile = document.getElementById("musicFile");
+    const musicStatus = document.getElementById("musicStatus");
+
+    musicFile.addEventListener("change", () => {
+      const file = musicFile.files[0];
+      if (file) {
+        bgMusic.src = URL.createObjectURL(file);
+        bgMusic.play();
+        musicToggle.textContent = "⏸ Pause Music";
+        musicStatus.textContent = "Playing: " + file.name;
+      }
+    });
+
+    musicToggle.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicToggle.textContent = "⏸ Pause Music";
+        }).catch(() => {
+          musicStatus.textContent = "Please choose an MP3 song using 'Choose Song' button.";
+        });
+      } else {
+        bgMusic.pause();
+        musicToggle.textContent = "▶ Play Music";
+      }
+    });
+
+    // 3. Photo Gallery Upload
+    const photoInput = document.getElementById("photoInput");
+    const gallery = document.getElementById("gallery");
+
+    photoInput.addEventListener("change", () => {
+      gallery.innerHTML = "";
+      [...photoInput.files].forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          gallery.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // 4. Floating Hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 14 + Math.random() * 16 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 900);
+  </script>
+</body>
+</html>
